@@ -1,0 +1,123 @@
+{
+  "name": "wisen-objectwhy",
+  "version": "0.1.0",
+  "description": "Explains exactly why two JavaScript values are different: paths, categories, hints and readable reports. Zero dependencies, TypeScript, browser and Node.js.",
+  "keywords": [
+    "object-diff",
+    "deep-diff",
+    "object-comparison",
+    "deep-equality",
+    "deep-equal",
+    "javascript",
+    "ecmascript",
+    "typescript",
+    "debugging",
+    "object-inspection",
+    "difference-explainer",
+    "data-comparison",
+    "json-diff",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "Kannan Wisen (Kannan Subash) and Gym Prathap, Wisen IT Solutions",
+  "homepage": "https://www.javascripttrainingcourses.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-objectwhy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-objectwhy/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./hints": {
+      "import": {
+        "types": "./dist/hints.d.ts",
+        "default": "./dist/hints.js"
+      },
+      "require": {
+        "types": "./dist/hints.d.cts",
+        "default": "./dist/hints.cjs"
+      }
+    },
+    "./matchers": {
+      "import": {
+        "types": "./dist/matchers.d.ts",
+        "default": "./dist/matchers.js"
+      },
+      "require": {
+        "types": "./dist/matchers.d.cts",
+        "default": "./dist/matchers.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "matchers": [
+        "./dist/matchers.d.ts"
+      ],
+      "hints": [
+        "./dist/hints.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "wisen-objectwhy": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p src && tsc -p .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node scripts/test.mjs",
+    "test:coverage": "node scripts/test.mjs --coverage",
+    "test:dist": "node scripts/smoke.mjs",
+    "size": "node scripts/size.mjs",
+    "package:check": "publint --strict && attw --pack . --profile node16",
+    "benchmark": "node --expose-gc benchmarks/run.mjs",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run test:dist && npm run size && npm run package:check"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "deep-eql": "^5.0.2",
+    "deep-object-diff": "^1.1.9",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "fast-deep-equal": "^3.1.5",
+    "jsondiffpatch": "^0.7.7",
+    "microdiff": "^1.6.0",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
