@@ -387,20 +387,24 @@ describe('properties of the comparison', () => {
   });
 
   it('agrees with a JSON oracle on JSON data', async () => {
+    // Arrays and objects get different tags, so that [] and {} never look the same.
     const sorted = (x: unknown): unknown =>
       Array.isArray(x)
-        ? x.map(sorted)
+        ? ['array', x.map(sorted)]
         : x && typeof x === 'object'
-          ? Object.entries(x)
-              .sort(([p], [q]) => (p < q ? -1 : 1))
-              .map(([k, v]) => [k, sorted(v)])
+          ? [
+              'object',
+              Object.entries(x)
+                .sort(([p], [q]) => (p < q ? -1 : 1))
+                .map(([k, v]) => [k, sorted(v)]),
+            ]
           : Object.is(x, -0)
             ? '-0'
             : [typeof x, x];
     const small = fc.jsonValue({ maxDepth: 2 });
     await fc.assert(
       fc.property(small, small, (x, y) => {
-        const shape = (v: unknown) => JSON.stringify([Array.isArray(v), sorted(v)]);
+        const shape = (v: unknown) => JSON.stringify(sorted(v));
         if (typeof x !== 'object' || typeof y !== 'object' || !x || !y) return;
         if (shape(x) === shape(y)) expect(isEqual(x, y)).toBe(true);
         if (isEqual(x, y)) expect(shape(x)).toBe(shape(y));
